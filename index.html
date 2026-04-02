@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Inheritance & Risk Prediction Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Disease Inheritance & Risk Prediction Calculator</h1>
+            <p>Calculate the risk of genetic disease inheritance using Punnett squares.</p>
+        </header>
+
+        <main>
+            <section class="inputs">
+                <label for="disease">Select Disease:</label>
+                <select id="disease">
+                    <option value="">Choose a disease...</option>
+                </select>
+
+                <div class="parents">
+                    <div class="parent">
+                        <label for="parent1">Parent 1 Genotype:</label>
+                        <select id="parent1">
+                            <option value="AA">AA (Homozygous Dominant)</option>
+                            <option value="Aa">Aa (Heterozygous)</option>
+                            <option value="aa">aa (Homozygous Recessive)</option>
+                        </select>
+                    </div>
+
+                    <div class="parent">
+                        <label for="parent2">Parent 2 Genotype:</label>
+                        <select id="parent2">
+                            <option value="AA">AA (Homozygous Dominant)</option>
+                            <option value="Aa">Aa (Heterozygous)</option>
+                            <option value="aa">aa (Homozygous Recessive)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="calculate">Calculate Risk</button>
+            </section>
+
+            <section id="results" class="results hidden">
+                <h2>Results</h2>
+                
+                <div class="inheritance-info">
+                    <p><strong>Inheritance Pattern:</strong> <span id="inheritance"></span></p>
+                </div>
+
+                <div class="punnett">
+                    <h3>Punnett Square</h3>
+                    <table id="punnett-table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th id="p2-gamete1"></th>
+                                <th id="p2-gamete2"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th id="p1-gamete1"></th>
+                                <td id="offspring11"></td>
+                                <td id="offspring12"></td>
+                            </tr>
+                            <tr>
+                                <th id="p1-gamete2"></th>
+                                <td id="offspring21"></td>
+                                <td id="offspring22"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="summary">
+                    <p><strong>Possible Offspring Genotypes:</strong> <span id="offspring-list"></span></p>
+                    <p><strong>Risk of Child Being Affected:</strong> <span id="risk" class="risk"></span></p>
+                </div>
+            </section>
+
+            <section id="error" class="error hidden"></section>
+        </main>
+    </div>
+
+    <script src="js/disease_db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
